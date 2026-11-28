@@ -19,6 +19,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
+// Hearth & Ledger: a household budget site for the Alvarez family — monthly money in, money out and money
+// left over, per-category budgets with over-budget flags, working add/edit/delete entries and a full-year
+// view. This entrypoint was adapted for that site: it still hands in app/ and screenshots/ unchanged and
+// lets the vendored library write dossier.json, then logs which entry it packaged so a local run is easy
+// to recognise in the terminal.
+const entryTitle = 'Hearth & Ledger — household budget site';
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -34,3 +41,5 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+console.log(`packaged ${entryTitle} into ${out}`);
